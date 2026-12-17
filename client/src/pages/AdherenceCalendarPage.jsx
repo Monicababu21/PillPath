@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertCircle, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { AlertCircle, ChevronLeft, ChevronRight, Plus } from '../components/Icons.jsx';
 import { Link } from 'react-router-dom';
 import { medicineApi } from '../api/client.js';
 import MedicineCard from '../components/MedicineCard.jsx';

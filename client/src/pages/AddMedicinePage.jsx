@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from '../components/Icons.jsx';
 import { Link, useNavigate } from 'react-router-dom';
 import { medicineApi } from '../api/client.js';
 import MedicineForm from '../components/MedicineForm.jsx';

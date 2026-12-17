@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertCircle, Save } from 'lucide-react';
+import { AlertCircle, Save } from './Icons.jsx';
 import { Link } from 'react-router-dom';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;

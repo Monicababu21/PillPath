@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { AlertCircle, ArrowRight } from 'lucide-react';
+import { AlertCircle, ArrowRight, Eye, EyeOff } from '../components/Icons.jsx';
 import { Link, useNavigate } from 'react-router-dom';
-import BrandLogo from '../components/BrandLogo.jsx';
+import AuthSplitLayout from '../components/AuthSplitLayout.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,6 +16,8 @@ export default function RegisterPage() {
     password: '',
     confirmPassword: '',
   });
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -91,115 +93,127 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="auth-page">
-      <div className="auth-topbar">
-        <BrandLogo to="/" />
-        <Link to="/login" className="btn btn-ghost btn-sm">
-          Log in
-        </Link>
-      </div>
-
-      <div className="auth-container">
-        <div className="card auth-card">
-          <div className="auth-header">
-            <h1>Create your account</h1>
-            <p>Start organizing your daily medication schedule with PillPath.</p>
-          </div>
-
-          {serverError && (
-            <div className="alert-banner error" role="alert" style={{ marginBottom: 18 }}>
-              <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
-              <span>{serverError}</span>
-            </div>
-          )}
-
-          <form className="form-stack" onSubmit={handleSubmit} noValidate>
-            <div className="form-field">
-              <label className="form-label" htmlFor="reg-name">
-                Full name
-              </label>
-              <input
-                id="reg-name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                placeholder="e.g., Clara Bennett"
-                className={`form-input ${errors.name ? 'has-error' : ''}`}
-                value={form.name}
-                onChange={handleChange}
-              />
-              {errors.name && <span className="form-error">{errors.name}</span>}
-            </div>
-
-            <div className="form-field">
-              <label className="form-label" htmlFor="reg-email">
-                Email address
-              </label>
-              <input
-                id="reg-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                className={`form-input ${errors.email ? 'has-error' : ''}`}
-                value={form.email}
-                onChange={handleChange}
-              />
-              {errors.email && <span className="form-error">{errors.email}</span>}
-            </div>
-
-            <div className="form-field">
-              <label className="form-label" htmlFor="reg-password">
-                Password
-              </label>
-              <input
-                id="reg-password"
-                name="password"
-                type="password"
-                autoComplete="new-password"
-                placeholder="At least 6 characters"
-                className={`form-input ${errors.password ? 'has-error' : ''}`}
-                value={form.password}
-                onChange={handleChange}
-              />
-              {errors.password && <span className="form-error">{errors.password}</span>}
-            </div>
-
-            <div className="form-field">
-              <label className="form-label" htmlFor="reg-confirm">
-                Confirm password
-              </label>
-              <input
-                id="reg-confirm"
-                name="confirmPassword"
-                type="password"
-                autoComplete="new-password"
-                placeholder="Re-enter your password"
-                className={`form-input ${errors.confirmPassword ? 'has-error' : ''}`}
-                value={form.confirmPassword}
-                onChange={handleChange}
-              />
-              {errors.confirmPassword && (
-                <span className="form-error">{errors.confirmPassword}</span>
-              )}
-            </div>
-
-            <button
-              type="submit"
-              className="btn btn-primary btn-lg"
-              disabled={isSubmitting}
-              style={{ width: '100%', marginTop: 4 }}
-            >
-              {isSubmitting ? 'Creating account...' : 'Create Account'}
-              {!isSubmitting && <ArrowRight size={17} />}
-            </button>
-          </form>
-
-          <div className="auth-footer-note">
-            Already have an account? <Link to="/login">Log in</Link>
-          </div>
+    <AuthSplitLayout
+      leftHeading="Start a healthier routine."
+      leftDescription="Create your personal space to organise medicines and keep track of your daily routine."
+      leftCaption="YOUR ROUTINE, MADE SIMPLER"
+      kicker="GET STARTED"
+      title="Create your account"
+      subtitle="Set up your personal medication companion."
+      footerLink={
+        <>
+          Already have an account? <Link to="/login">Sign in</Link>
+        </>
+      }
+    >
+      {serverError && (
+        <div className="alert-banner error" role="alert" style={{ marginBottom: 18 }}>
+          <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+          <span>{serverError}</span>
         </div>
-      </div>
-    </div>
+      )}
+
+      <form className="form-stack" onSubmit={handleSubmit} noValidate>
+        <div className="form-field">
+          <label className="form-label" htmlFor="reg-name">
+            Full Name
+          </label>
+          <input
+            id="reg-name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder="e.g., Clara Bennett"
+            className={`form-input ${errors.name ? 'has-error' : ''}`}
+            value={form.name}
+            onChange={handleChange}
+          />
+          {errors.name && <span className="form-error">{errors.name}</span>}
+        </div>
+
+        <div className="form-field">
+          <label className="form-label" htmlFor="reg-email">
+            Email Address
+          </label>
+          <input
+            id="reg-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            className={`form-input ${errors.email ? 'has-error' : ''}`}
+            value={form.email}
+            onChange={handleChange}
+          />
+          {errors.email && <span className="form-error">{errors.email}</span>}
+        </div>
+
+        <div className="form-field">
+          <label className="form-label" htmlFor="reg-password">
+            Password
+          </label>
+          <div className="password-input-wrap">
+            <input
+              id="reg-password"
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="new-password"
+              placeholder="At least 6 characters"
+              className={`form-input ${errors.password ? 'has-error' : ''}`}
+              value={form.password}
+              onChange={handleChange}
+            />
+            <button
+              type="button"
+              className="password-toggle-btn"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </div>
+          {errors.password && <span className="form-error">{errors.password}</span>}
+        </div>
+
+        <div className="form-field">
+          <label className="form-label" htmlFor="reg-confirm">
+            Confirm Password
+          </label>
+          <div className="password-input-wrap">
+            <input
+              id="reg-confirm"
+              name="confirmPassword"
+              type={showConfirmPassword ? 'text' : 'password'}
+              autoComplete="new-password"
+              placeholder="Re-enter your password"
+              className={`form-input ${errors.confirmPassword ? 'has-error' : ''}`}
+              value={form.confirmPassword}
+              onChange={handleChange}
+            />
+            <button
+              type="button"
+              className="password-toggle-btn"
+              onClick={() => setShowConfirmPassword((prev) => !prev)}
+              aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+            >
+              {showConfirmPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </div>
+          {errors.confirmPassword && (
+            <span className="form-error">{errors.confirmPassword}</span>
+          )}
+        </div>
+
+        <button
+          type="submit"
+          className="btn btn-primary btn-lg"
+          disabled={isSubmitting}
+          style={{ width: '100%', marginTop: 4 }}
+        >
+          {isSubmitting ? 'Creating account...' : 'Create Account'}
+          {!isSubmitting && <ArrowRight size={17} />}
+        </button>
+      </form>
+    </AuthSplitLayout>
   );
 }

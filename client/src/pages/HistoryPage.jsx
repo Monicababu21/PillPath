@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertCircle, History, Search } from 'lucide-react';
+import { AlertCircle, History, Search } from '../components/Icons.jsx';
 import { Link } from 'react-router-dom';
 import { medicineApi } from '../api/client.js';
 import ConfirmModal from '../components/ConfirmModal.jsx';

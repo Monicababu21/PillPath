@@ -1,9 +1,14 @@
-import { Pill } from 'lucide-react';
+import { Pill } from './Icons.jsx';
 import { Link } from 'react-router-dom';
 
-export default function BrandLogo({ to = '/', showTagline = false }) {
+export default function BrandLogo({ to = '/', showTagline = false, variant = 'default' }) {
+  const isLight = variant === 'light';
   return (
-    <Link to={to} className="brand-mark" aria-label="PillPath home">
+    <Link
+      to={to}
+      className={`brand-mark ${isLight ? 'brand-mark-light' : ''}`}
+      aria-label="PillPath home"
+    >
       <span className="brand-icon">
         <Pill size={19} strokeWidth={2.2} />
       </span>

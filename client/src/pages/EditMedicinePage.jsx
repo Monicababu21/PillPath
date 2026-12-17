@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle, ArrowLeft } from 'lucide-react';
+import { AlertCircle, ArrowLeft } from '../components/Icons.jsx';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { medicineApi } from '../api/client.js';
 import MedicineForm from '../components/MedicineForm.jsx';

@@ -1,4 +1,4 @@
-import { AlertCircle, BellRing, CheckCircle2, Clock } from 'lucide-react';
+import { AlertCircle, BellRing, CheckCircle2, Clock } from './Icons.jsx';
 import { REMINDER_STATUS } from '../utils/reminderStatus.js';
 
 export default function StatusBadge({ status }) {

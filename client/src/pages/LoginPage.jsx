@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { AlertCircle, ArrowRight } from 'lucide-react';
+import { AlertCircle, ArrowRight, Eye, EyeOff } from '../components/Icons.jsx';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import BrandLogo from '../components/BrandLogo.jsx';
+import AuthSplitLayout from '../components/AuthSplitLayout.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -12,6 +12,7 @@ export default function LoginPage() {
   const location = useLocation();
 
   const [form, setForm] = useState({ email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -72,79 +73,87 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="auth-page">
-      <div className="auth-topbar">
-        <BrandLogo to="/" />
-        <Link to="/register" className="btn btn-ghost btn-sm">
-          Create account
-        </Link>
-      </div>
-
-      <div className="auth-container">
-        <div className="card auth-card">
-          <div className="auth-header">
-            <h1>Welcome back</h1>
-            <p>Log in to view your daily medication schedule and history.</p>
-          </div>
-
-          {serverError && (
-            <div className="alert-banner error" role="alert" style={{ marginBottom: 18 }}>
-              <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
-              <span>{serverError}</span>
-            </div>
-          )}
-
-          <form className="form-stack" onSubmit={handleSubmit} noValidate>
-            <div className="form-field">
-              <label className="form-label" htmlFor="login-email">
-                Email address
-              </label>
-              <input
-                id="login-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                className={`form-input ${errors.email ? 'has-error' : ''}`}
-                value={form.email}
-                onChange={handleChange}
-              />
-              {errors.email && <span className="form-error">{errors.email}</span>}
-            </div>
-
-            <div className="form-field">
-              <label className="form-label" htmlFor="login-password">
-                Password
-              </label>
-              <input
-                id="login-password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                placeholder="Enter your password"
-                className={`form-input ${errors.password ? 'has-error' : ''}`}
-                value={form.password}
-                onChange={handleChange}
-              />
-              {errors.password && <span className="form-error">{errors.password}</span>}
-            </div>
-
-            <button
-              type="submit"
-              className="btn btn-primary btn-lg"
-              disabled={isSubmitting}
-              style={{ width: '100%', marginTop: 4 }}
-            >
-              {isSubmitting ? 'Signing in...' : 'Log In'}
-              {!isSubmitting && <ArrowRight size={17} />}
-            </button>
-          </form>
-
-          <div className="auth-footer-note">
-            New to PillPath? <Link to="/register">Register an account</Link>
-          </div>
+    <AuthSplitLayout
+      leftHeading={
+        <>
+          A little reminder.
+          <br />
+          A healthier routine.
+        </>
+      }
+      leftDescription="Keep your daily medicine schedule organised and stay on track, one dose at a time."
+      leftCaption="YOUR DAILY MEDICATION COMPANION"
+      kicker="WELCOME BACK"
+      title="Good to see you!"
+      subtitle="Sign in to continue managing your daily routine."
+      footerLink={
+        <>
+          New to PillPath? <Link to="/register">Create an account</Link>
+        </>
+      }
+    >
+      {serverError && (
+        <div className="alert-banner error" role="alert" style={{ marginBottom: 18 }}>
+          <AlertCircle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+          <span>{serverError}</span>
         </div>
-      </div>
-    </div>
+      )}
+
+      <form className="form-stack" onSubmit={handleSubmit} noValidate>
+        <div className="form-field">
+          <label className="form-label" htmlFor="login-email">
+            Email address
+          </label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            className={`form-input ${errors.email ? 'has-error' : ''}`}
+            value={form.email}
+            onChange={handleChange}
+          />
+          {errors.email && <span className="form-error">{errors.email}</span>}
+        </div>
+
+        <div className="form-field">
+          <label className="form-label" htmlFor="login-password">
+            Password
+          </label>
+          <div className="password-input-wrap">
+            <input
+              id="login-password"
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              className={`form-input ${errors.password ? 'has-error' : ''}`}
+              value={form.password}
+              onChange={handleChange}
+            />
+            <button
+              type="button"
+              className="password-toggle-btn"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </div>
+          {errors.password && <span className="form-error">{errors.password}</span>}
+        </div>
+
+        <button
+          type="submit"
+          className="btn btn-primary btn-lg"
+          disabled={isSubmitting}
+          style={{ width: '100%', marginTop: 4 }}
+        >
+          {isSubmitting ? 'Signing in...' : 'Sign In'}
+          {!isSubmitting && <ArrowRight size={17} />}
+        </button>
+      </form>
+    </AuthSplitLayout>
   );
 }

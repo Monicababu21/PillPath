@@ -8,7 +8,7 @@ import {
   Plus,
   Search,
   Sparkles,
-} from 'lucide-react';
+} from '../components/Icons.jsx';
 import { Link } from 'react-router-dom';
 import { medicineApi } from '../api/client.js';
 import ConfirmModal from '../components/ConfirmModal.jsx';

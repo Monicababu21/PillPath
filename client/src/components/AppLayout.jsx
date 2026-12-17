@@ -5,7 +5,7 @@ import {
   LogOut,
   PlusCircle,
   Settings,
-} from 'lucide-react';
+} from './Icons.jsx';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import BrandLogo from './BrandLogo.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
