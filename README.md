@@ -262,7 +262,7 @@ All `/api/medicines` routes require a valid JWT and are strictly scoped to `req.
 PillPath does **not** pre-seed a hardcoded demo account into MongoDB. To test the application locally:
 
 1. Navigate to `/register` (or click **Get Started**) and create a new account, or use the credentials below as a template when registering a demonstration user:
-   - **Demo Email:** `<test@example.com>` *(register first on `/register`)*
+   - **Demo Email:** `<test1@example.com>` *(register first on `/register`)*
    - **Demo Password:** `<123456>`
 2. Once logged in on the Dashboard, if your schedule is empty, you can click **Load Sample Schedule** to populate three sample entries (`Vitamin D3`, `Omega-3 Fish Oil`, and `Magnesium Glycinate`) into MongoDB for testing.
 
@@ -375,8 +375,8 @@ Postman collections are not stored in the repository; to test endpoints manually
 
 Deployment is **pending** (not yet hosted).
 
-- **Live Frontend URL:** *Pending deployment*
-- **Live Backend API URL:** *Pending deployment*
+- **Live Frontend URL:** https://pill-path-pi.vercel.app/
+- **Live Backend API URL:** https://pillpath.onrender.com
 
 ### Deployment Steps (When Ready)
 1. **Database:** Provision a MongoDB Atlas cluster and copy its connection string into `MONGODB_URI`.
